@@ -1,29 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RSVP Dashboard — Vab & Beth</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     :root {
-      --burgundy:   #450011;
-      --blush:      #DBA3B1;
-      --blush-pale: rgba(219,163,177,0.15);
-      --cream:      #faf7f5;
+      --burgundy: #450011;
+      --blush: #DBA3B1;
+      --blush-pale: rgba(219, 163, 177, 0.15);
+      --cream: #faf7f5;
       --cream-dark: #f0ebe7;
-      --ink:        #2a1a1f;
-      --muted:      #8a7070;
-      --white:      #ffffff;
-      --yes-bg:     rgba(34,139,80,0.1);
-      --yes-text:   #1a6b3c;
-      --no-bg:      rgba(180,40,60,0.1);
-      --no-text:    #8b1a2a;
-      --radius:     14px;
-      --shadow:     0 4px 24px rgba(69,0,17,0.08);
-      --shadow-md:  0 8px 40px rgba(69,0,17,0.12);
+      --ink: #2a1a1f;
+      --muted: #8a7070;
+      --white: #ffffff;
+      --yes-bg: rgba(34, 139, 80, 0.1);
+      --yes-text: #1a6b3c;
+      --no-bg: rgba(180, 40, 60, 0.1);
+      --no-text: #8b1a2a;
+      --radius: 14px;
+      --shadow: 0 4px 24px rgba(69, 0, 17, 0.08);
+      --shadow-md: 0 8px 40px rgba(69, 0, 17, 0.12);
     }
 
     body {
@@ -63,8 +72,8 @@
     }
 
     .refresh-btn {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       color: var(--white);
       padding: 0.45rem 1rem;
       border-radius: 8px;
@@ -74,7 +83,9 @@
       transition: background 0.2s;
     }
 
-    .refresh-btn:hover { background: rgba(255,255,255,0.22); }
+    .refresh-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
 
     .main {
       max-width: 1300px;
@@ -98,15 +109,41 @@
       animation: fadeUp 0.5s ease both;
     }
 
-    .stat-card:nth-child(1) { border-color: var(--blush);    animation-delay: 0s; }
-    .stat-card:nth-child(2) { border-color: #228b50;         animation-delay: 0.07s; }
-    .stat-card:nth-child(3) { border-color: #b4283c;         animation-delay: 0.14s; }
-    .stat-card:nth-child(4) { border-color: var(--burgundy); animation-delay: 0.21s; }
-    .stat-card:nth-child(5) { border-color: #b87a30;         animation-delay: 0.28s; }
+    .stat-card:nth-child(1) {
+      border-color: var(--blush);
+      animation-delay: 0s;
+    }
+
+    .stat-card:nth-child(2) {
+      border-color: #228b50;
+      animation-delay: 0.07s;
+    }
+
+    .stat-card:nth-child(3) {
+      border-color: #b4283c;
+      animation-delay: 0.14s;
+    }
+
+    .stat-card:nth-child(4) {
+      border-color: var(--burgundy);
+      animation-delay: 0.21s;
+    }
+
+    .stat-card:nth-child(5) {
+      border-color: #b87a30;
+      animation-delay: 0.28s;
+    }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: none; }
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
     }
 
     .stat-label {
@@ -161,7 +198,9 @@
       transition: border-color 0.2s;
     }
 
-    .search-input:focus { border-color: var(--blush); }
+    .search-input:focus {
+      border-color: var(--blush);
+    }
 
     .filter-btn {
       padding: 0.55rem 1.1rem;
@@ -176,8 +215,16 @@
       transition: all 0.18s;
     }
 
-    .filter-btn:hover { border-color: var(--blush); color: var(--burgundy); }
-    .filter-btn.active { background: var(--burgundy); border-color: var(--burgundy); color: var(--white); }
+    .filter-btn:hover {
+      border-color: var(--blush);
+      color: var(--burgundy);
+    }
+
+    .filter-btn.active {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      color: var(--white);
+    }
 
     .export-btn {
       padding: 0.55rem 1.1rem;
@@ -192,7 +239,10 @@
       transition: all 0.18s;
     }
 
-    .export-btn:hover { background: var(--blush); color: var(--white); }
+    .export-btn:hover {
+      background: var(--blush);
+      color: var(--white);
+    }
 
     .table-card {
       background: var(--white);
@@ -202,7 +252,9 @@
       animation: fadeUp 0.5s ease 0.2s both;
     }
 
-    .table-wrap { overflow-x: auto; }
+    .table-wrap {
+      overflow-x: auto;
+    }
 
     table {
       width: 100%;
@@ -228,9 +280,20 @@
       user-select: none;
     }
 
-    th:hover { color: var(--burgundy); }
-    th .sort-icon { opacity: 0.3; margin-left: 0.3rem; font-size: 0.7rem; }
-    th.sorted .sort-icon { opacity: 1; color: var(--burgundy); }
+    th:hover {
+      color: var(--burgundy);
+    }
+
+    th .sort-icon {
+      opacity: 0.3;
+      margin-left: 0.3rem;
+      font-size: 0.7rem;
+    }
+
+    th.sorted .sort-icon {
+      opacity: 1;
+      color: var(--burgundy);
+    }
 
     td {
       padding: 0.9rem 1.1rem;
@@ -239,9 +302,17 @@
       color: var(--ink);
     }
 
-    tbody tr:last-child td { border-bottom: none; }
-    tbody tr { transition: background 0.15s; }
-    tbody tr:hover { background: var(--cream); }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr {
+      transition: background 0.15s;
+    }
+
+    tbody tr:hover {
+      background: var(--cream);
+    }
 
     .badge {
       display: inline-flex;
@@ -253,12 +324,20 @@
       font-weight: 500;
     }
 
-    .badge-yes { background: var(--yes-bg); color: var(--yes-text); }
-    .badge-no  { background: var(--no-bg);  color: var(--no-text);  }
+    .badge-yes {
+      background: var(--yes-bg);
+      color: var(--yes-text);
+    }
+
+    .badge-no {
+      background: var(--no-bg);
+      color: var(--no-text);
+    }
 
     .badge::before {
       content: '';
-      width: 6px; height: 6px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: currentColor;
     }
@@ -272,7 +351,8 @@
 
     .spinner {
       display: inline-block;
-      width: 20px; height: 20px;
+      width: 20px;
+      height: 20px;
       border: 2px solid var(--blush);
       border-top-color: var(--burgundy);
       border-radius: 50%;
@@ -281,7 +361,11 @@
       margin-right: 0.5rem;
     }
 
-    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
 
     .table-footer {
       padding: 0.8rem 1.2rem;
@@ -295,12 +379,21 @@
     }
 
     @media (max-width: 600px) {
-      .topbar { padding: 1rem 1.2rem; }
-      .main   { padding: 1.5rem 1rem; }
-      .topbar-sub { display: none; }
+      .topbar {
+        padding: 1rem 1.2rem;
+      }
+
+      .main {
+        padding: 1.5rem 1rem;
+      }
+
+      .topbar-sub {
+        display: none;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <div class="topbar">
@@ -339,13 +432,15 @@
     <div class="filter-bar">
       <div class="search-wrap">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.35-4.35" />
         </svg>
-        <input class="search-input" id="searchInput" type="text" placeholder="Search by name, email…" oninput="renderTable()" />
+        <input class="search-input" id="searchInput" type="text" placeholder="Search by name, email…"
+          oninput="renderTable()" />
       </div>
       <button class="filter-btn active" id="filter-all" onclick="setFilter('all')">All</button>
-      <button class="filter-btn"        id="filter-yes" onclick="setFilter('yes')">Attending</button>
-      <button class="filter-btn"        id="filter-no"  onclick="setFilter('no')">Not Attending</button>
+      <button class="filter-btn" id="filter-yes" onclick="setFilter('yes')">Attending</button>
+      <button class="filter-btn" id="filter-no" onclick="setFilter('no')">Not Attending</button>
       <button class="export-btn" onclick="exportCSV()">↓ Export CSV</button>
     </div>
 
@@ -364,7 +459,9 @@
             </tr>
           </thead>
           <tbody id="rsvpBody">
-            <tr class="state-row"><td colspan="7"><span class="spinner"></span> Loading RSVPs…</td></tr>
+            <tr class="state-row">
+              <td colspan="7"><span class="spinner"></span> Loading RSVPs…</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -377,10 +474,10 @@
   </div>
 
   <script>
-    let allData      = [];
+    let allData = [];
     let activeFilter = 'all';
-    let sortKey      = 'submitted_at';
-    let sortDir      = -1;
+    let sortKey = 'submitted_at';
+    let sortDir = -1;
 
     // Always compare attending as lowercase so 'Yes', 'yes', 'YES' all work
     function getAttending(r) {
@@ -406,17 +503,25 @@
       }
     }
 
-    // ── Stats ─────────────────────────────────────────────────────────
-    function updateStats() {
-      const yesRows  = allData.filter(r => getAttending(r) === 'yes');
-      const noRows   = allData.filter(r => getAttending(r) === 'no');
-      const adults   = yesRows.reduce((s, r) => s + (parseInt(r.adults)   || 0), 0);
-      const children = yesRows.reduce((s, r) => s + (parseInt(r.children) || 0), 0);
 
-      document.getElementById('stat-total').textContent    = allData.length;
-      document.getElementById('stat-yes').textContent      = yesRows.length;
-      document.getElementById('stat-no').textContent       = noRows.length;
-      document.getElementById('stat-adults').textContent   = adults;
+    function updateStats() {
+      const yesRows = allData.filter(r => getAttending(r) === 'yes');
+      const noRows = allData.filter(r => getAttending(r) === 'no');
+
+      const adults = yesRows.reduce(
+        (s, r) => s + (parseInt(r.adults, 10) || 0), 0
+      );
+
+      const children = yesRows.reduce(
+        (s, r) => s + (parseInt(r.children, 10) || 0), 0
+      );
+
+      const totalAttending = adults + children;
+
+      document.getElementById('stat-total').textContent = allData.length;
+      document.getElementById('stat-yes').textContent = totalAttending;
+      document.getElementById('stat-no').textContent = noRows.length;
+      document.getElementById('stat-adults').textContent = adults;
       document.getElementById('stat-children').textContent = children;
     }
 
@@ -450,8 +555,8 @@
 
       if (query) {
         rows = rows.filter(r =>
-          (r.email  || '').toLowerCase().includes(query) ||
-          (r.names  || '').toLowerCase().includes(query) ||
+          (r.email || '').toLowerCase().includes(query) ||
+          (r.names || '').toLowerCase().includes(query) ||
           (r.dietary_requirements || '').toLowerCase().includes(query)
         );
       }
@@ -471,11 +576,11 @@
       }
 
       tbody.innerHTML = rows.map(r => {
-        const isYes  = getAttending(r) === 'yes';
-        const badge  = isYes
+        const isYes = getAttending(r) === 'yes';
+        const badge = isYes
           ? `<span class="badge badge-yes">Yes</span>`
           : `<span class="badge badge-no">No</span>`;
-        const date   = r.submitted_at
+        const date = r.submitted_at
           ? new Date(r.submitted_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })
           : '—';
         const dietary = r.dietary_requirements
@@ -486,7 +591,7 @@
           <td>${escHtml(r.email || '—')}</td>
           <td>${badge}</td>
           <td>${escHtml(r.names || '—')}</td>
-          <td>${isYes ? (r.adults   || 0) : '—'}</td>
+          <td>${isYes ? (r.adults || 0) : '—'}</td>
           <td>${isYes ? (r.children || 0) : '—'}</td>
           <td>${isYes ? dietary : '—'}</td>
           <td style="color:var(--muted);font-size:0.82rem;white-space:nowrap;">${date}</td>
@@ -496,27 +601,28 @@
 
     // ── Export CSV ────────────────────────────────────────────────────
     function exportCSV() {
-      const headers = ['Email','Attending','Guest Names','Adults','Children','Dietary Requirements','Submitted At'];
+      const headers = ['Email', 'Attending', 'Guest Names', 'Adults', 'Children', 'Dietary Requirements', 'Submitted At'];
       const rows = allData.map(r => [
         r.email, r.attending, r.names, r.adults, r.children,
         r.dietary_requirements, r.submitted_at
       ].map(v => `"${(v || '').toString().replace(/"/g, '""')}"`));
 
       const csv = [headers, ...rows].map(r => r.join(',')).join('\n');
-      const a   = document.createElement('a');
-      a.href    = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+      const a = document.createElement('a');
+      a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
       a.download = 'rsvp-vab-and-beth.csv';
       a.click();
     }
 
     function escHtml(s) {
       return String(s)
-        .replace(/&/g,'&amp;').replace(/</g,'&lt;')
-        .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     loadRSVPs();
   </script>
 
 </body>
+
 </html>
