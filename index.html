@@ -1,524 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Our Wedding</title>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap"
-    rel="stylesheet">
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Inter', sans-serif;
-      background: #faf7f5;
-      color: #333;
-    }
-
-    header {
-      height: 100vh;
-      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('images/WeddingCover.jpg') center/cover no-repeat;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: #fff;
-      padding: 1rem;
-    }
-
-    header h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 5rem;
-      margin-bottom: 0.5rem;
-    }
-
-    header p {
-      font-size: 1.1rem;
-    }
-
-    section:nth-child(even) {
-      background: rgba(219, 163, 177, 0.08);
-    }
-
-
-    .section-divider {
-      width: 80px;
-      height: 2px;
-      background: #DBA3B1;
-      margin: 2rem auto;
-      border-radius: 2px;
-    }
-
-    section {
-      max-width: 1000px;
-      margin: auto;
-      padding: 4rem 1.5rem;
-      text-align: center;
-    }
-
-    h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem;
-      margin-bottom: 2rem;
-      color: #DBA3B1;
-    }
-
-    h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1rem;
-      margin-bottom: 1rem;
-      color: #450011;
-
-    }
-
-    .h3-dresscode {
-
-      font-size: 1.2rem;
-
-    }
-
-    .details.tiles {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 1.2rem;
-      max-width: 1000px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-    }
-
-    .tile {
-      background: #DBA3B1;
-      color: #450011;
-      padding: 2rem 1.5rem;
-      border-radius: 18px;
-      text-decoration: none;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .tile:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
-    }
-
-
-    .card {
-      background: #fff;
-      padding: 2rem;
-      border-radius: 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-    }
-
-    #countdown {
-      font-size: 1.3rem;
-      margin-top: 1rem;
-      font-weight: 500;
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin-top: 2rem;
-    }
-
-    .gallery img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 12px;
-    }
-
-    .gallery img {
-      transition: transform 0.4s ease;
-    }
-
-    .gallery img:hover {
-      transform: scale(1.03);
-    }
-
-    /*
-    footer {
-      background: #450011;
-      color: #fff;
-      text-align: center;
-      padding: 0.1rem 0.5rem;
-      font-family: 'Playfair Display', serif;
-      font-size: 1rem;
-      margin-bottom: 0.5rem;
-    }
-    */
-    .footer {
-      color: #450011;
-      text-align: center;
-      padding: 0.1rem 0.5rem;
-      font-family: 'Playfair Display', serif;
-      font-size: 1rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .tiles {
-      margin-top: 3rem;
-    }
-
-    .tile {
-      background: #fff;
-      border-radius: 16px;
-      padding: 2.5rem 2rem;
-      text-decoration: none;
-      color: #450011;
-      box-shadow: 0 10px 30px rgba(69, 0, 17, 0.12);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      border: 2px solid transparent;
-    }
-
-    .tile:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 18px 40px rgba(69, 0, 17, 0.18);
-      border-color: #DBA3B1;
-    }
-
-    .tile h3 {
-      margin-top: 1rem;
-      font-family: 'Playfair Display', serif;
-    }
-
-    .tile p {
-      color: #666;
-    }
-
-    .tile:active,
-    .tile:focus-visible {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 32px rgba(69, 0, 17, 0.18);
-      border-color: #DBA3B1;
-    }
-
-    .icon {
-      width: 70px;
-      height: 70px;
-      margin: 0 auto;
-      background: #DBA3B1;
-      color: #450011;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-    }
-
-    @keyframes elegantReveal {
-      0% {
-        opacity: 0;
-        transform: translateY(20px);
-        letter-spacing: 6px;
-      }
-
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-        letter-spacing: 2px;
-      }
-    }
-
-    .header-names {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.5rem;
-      margin-top: 0.1rem;
-    }
-
-    .name {
-      display: inline-block;
-      opacity: 0;
-      transform: translateY(20px);
-      animation: nameReveal 1.4s ease-out forwards;
-    }
-
-    .vab {
-      animation-delay: 0.3s;
-    }
-
-    .beth {
-      animation-delay: 0.9s;
-    }
-
-    .amp {
-      opacity: 0;
-      animation: ampReveal 0.6s ease-out forwards;
-      animation-delay: 0.7s;
-    }
-
-    @keyframes nameReveal {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes ampReveal {
-      to {
-        opacity: 1;
-      }
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: all 0.8s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .details-block {
-      margin-top: 3rem;
-      padding-top: 2rem;
-      border-top: 1px solid rgba(69, 0, 17, 0.15);
-      text-align: center;
-    }
-
-    footer {
-      margin-top: auto;
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-    }
-
-
-    .footer-logo {
-      display: block;
-      margin-left: auto;
-      margin-right: auto;
-      margin-top: 2rem;
-      margin-bottom: 1rem;
-      width: 150px;
-      max-width: 60%;
-      height: 8%;
-    }
-
-    @media (max-width: 700px) {
-      .footer-logo {
-        width: 120px;
-        height: 8%;
-      }
-    }
-
-    .header-logo {
-      max-width: 140px;
-      width: 35vw;
-      height: auto;
-      margin-left: auto;
-      margin-right: auto;
-      margin-top: 2rem;
-      margin-bottom: 0.1rem;
-      text-align: center;
-
-
-      opacity: 0;
-      transform: translateY(16px) scale(0.96);
-      animation: logoReveal 1.4s ease-out forwards;
-      animation-delay: 0.3s;
-
-    }
-
-    @keyframes logoReveal {
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    /* ===== Scroll To Top Button ===== */
-
-    .scroll-top {
-      position: fixed;
-      bottom: 28px;
-      right: 28px;
-
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-
-      border: none;
-      cursor: pointer;
-
-      background: #DBA3B1;
-      /* Pink */
-      color: white;
-      font-size: 1.6rem;
-
-      box-shadow: 0 8px 25px rgba(219, 163, 177, 0.45);
-
-      opacity: 0;
-      transform: translateY(20px) scale(0.9);
-      pointer-events: none;
-
-      transition:
-        opacity 0.35s ease,
-        transform 0.35s ease,
-        background 0.25s ease,
-        box-shadow 0.25s ease;
-    }
-
-    /* When visible */
-
-    .scroll-top.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
-
-    /* Hover animation */
-
-    .scroll-top:hover {
-      background: #450011;
-      /* Burgundy */
-      transform: translateY(-4px) scale(1.05);
-      box-shadow: 0 12px 30px rgba(69, 0, 17, 0.45);
-    }
-
-    /* Click effect */
-
-    .scroll-top:active {
-      transform: scale(0.95);
-    }
-  </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vab &amp; Beth | 12 March 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#450011;--blush:#DBA3B1;--paper:#fcf9f7;--ink:#3b2a2e;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 1.05rem/1.8 Jost,sans-serif;text-align:center}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--wine);line-height:1.15;margin:0}
+h2{font-size:clamp(2.2rem,5vw,3.2rem);margin-bottom:2rem}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--blush);outline-offset:4px}
+img{display:block;max-width:100%}
+header{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:2rem 1.25rem 4rem;color:#fff;
+ background:linear-gradient(rgba(30,0,8,.3),rgba(30,0,8,.2) 40%,rgba(30,0,8,.8)),url(images/WeddingCover.jpg) center/cover}
+header img{width:110px;margin-bottom:auto}
+h1{color:#fff;font-size:clamp(4rem,13vw,8.5rem)}
+h1 i{color:var(--blush);font-size:.65em;padding:0 .15em}
+header p{margin:.4rem 0}
+.date{font:italic 1.7rem var(--serif)}
+.btn{display:inline-block;margin-top:1.5rem;padding:.7rem 2.8rem;border:1px solid #fff;border-radius:99px;text-decoration:none;transition:.3s}
+.btn:hover{background:#fff;color:var(--wine)}
+section{padding:6rem 1.5rem;max-width:1040px;margin:auto}
+.story{display:grid;grid-template-columns:5fr 6fr;gap:4.5rem;align-items:center;text-align:left}
+.arch{border-radius:999px 999px 0 0;width:100%;aspect-ratio:2/3;object-fit:cover}
+.frame{padding:10px;border:1px solid var(--blush);border-radius:999px 999px 0 0}
+.yes{font:italic 1.6rem/1.4 var(--serif);color:var(--wine)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;align-items:start}
+.gallery img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.gallery img:nth-child(2){margin-top:3rem;border-radius:999px 999px 0 0}
+.details{background:var(--wine);color:#f6e9ec;padding:6rem 1.5rem}
+.details h2,.details h3{color:#fff}
+.details h3{font-size:1.8rem}
+.swatches{display:flex;justify-content:center;gap:3rem;margin-top:1.5rem}
+.swatches span::before{content:"";display:block;width:52px;height:52px;margin:0 auto .5rem;border-radius:50%;background:#7a1028;border:1px solid var(--blush)}
+.swatches span+span::before{background:#fff}
+nav{max-width:640px;margin:auto}
+nav a{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem;padding:1.6rem .5rem;border-bottom:1px solid rgba(69,0,17,.18);text-decoration:none;text-align:left;transition:.3s}
+nav a:hover{background:rgba(219,163,177,.15);padding-inline:1.25rem}
+nav b{font:500 1.9rem var(--serif);color:var(--wine)}
+footer{padding:0 1.5rem 3rem}
+footer img{width:130px;margin:0 auto 1rem}
+@media(max-width:700px){
+ section{padding:4rem 1.25rem}
+ .story{grid-template-columns:1fr;gap:2.5rem;text-align:center}
+ .frame{max-width:320px;margin:auto}
+ .gallery{gap:.5rem}
+ .gallery img:nth-child(2){margin-top:1.5rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
-
 <body>
+<header id="top">
+  <img src="images/logo-white.png" alt="Vab &amp; Beth monogram">
+  <h1>Vab <i>&amp;</i> Beth</h1>
+  <p id="countdown">are getting married</p>
+  <p class="date">12 March 2027</p>
+  <p>Silooet House, Bangkok</p>
+  <a class="btn" href="rsvp.html">RSVP</a>
+</header>
 
-  <header>
-    <div>
-
-      <img src="images/logo-white.png" class="header-logo" alt="Vab & Beth logo" />
-
-      <h1 class="header-names">
-        <span>Vab</span>
-        <span>&nbsp;&amp;&nbsp;</span>
-        <span">Beth</span>
-
-      </h1>
-
-      <p>ARE GETTING MARRIED IN</p>
-      <div id="countdown"></div>
-      <p>March 12, 2027 • Silooet House, Bangkok</p>
-    </div>
-  </header>
-
-  <section>
-    <h2>Our Story</h2>
-
-    <p>Our story began with a swipe and a walk through Benjakitti Park — a first date filled with easy conversation and
-      good food. We left that day deciding to be friends, unaware it was only the beginning.
-
-    <p>A few weeks later, during the Bangkok earthquake, life had other plans. What started as checking in turned into
-      something much more, and everything began to fall into place. Even when distance separated us while Beth was in
-      Europe handling visa matters, our connection only grew stronger.</p>
-
-    <p>We reunited the day after her return and have been inseparable ever since — from surprise visits (including a
-      special one in Vietnam) to building a life that felt right from the start.</p>
-
-    <p> On the 2nd of January, our forever began with a simple question and a very happy yes.</p>
-
-  </section>
-
-  <div class="section-divider"></div>
-
-  <section>
-    <h2>Gallery</h2>
-    <div class="gallery">
-      <img src="images/gallery1.jpeg" />
-      <img src="images/gallery2.jpeg" />
-      <img src="images/prenup4.JPEG" />
-      <img src="images/prenup6.JPEG" />
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <section>
-    <h2>Wedding Details</h2>
-
-    <div class="details-block">
-
-      <h3 class="h3-dresscode">Dress Code</h3>
-      <p>Formal attire for a celebration filled with love and connection ✨ </p>
-
-      <p>Kindly reserve burgundy for our bridesmaids (and white for the Bride 🤍). </p>
-
-    </div>
-
-    <div class="details tiles">
-      <a href="ceremony.html" class="tile">
-        <div class="icon">⛪</div>
-        <h3>Ceremony & Address</h3>
-        <p>Location & directions</p>
-      </a>
-
-      <a href="schedule.html" class="tile">
-        <div class="icon">🕰️</div>
-        <h3>Schedule</h3>
-        <p>Timeline of the day</p>
-      </a>
-
-      <a href="rsvp.html" class="tile">
-        <div class="icon">💌</div>
-        <h3>RSVP</h3>
-        <p>Confirm your attendance</p>
-
-        <a href="recommendations.html" class="tile">
-          <div class="icon">🏨</div>
-          <h3>Where to stay</h3>
-          <p>Hotel recommendations</p>
-        </a>
-    </div>
-  </section>
-
-
-  </a>
+<section class="story">
+  <div class="frame"><img class="arch" src="images/gallery1.jpeg" alt="Vab and Beth smiling, Beth showing her ring"></div>
+  <div>
+    <h2>Our story</h2>
+    <p>Our story began with a swipe and a walk through Benjakitti Park — a first date filled with easy conversation and good food. We left that day deciding to be friends, unaware it was only the beginning.</p>
+    <p>A few weeks later, during the Bangkok earthquake, life had other plans. What started as checking in turned into something much more, and everything began to fall into place. Even when distance separated us while Beth was in Europe handling visa matters, our connection only grew stronger.</p>
+    <p>We reunited the day after her return and have been inseparable ever since — from surprise visits (including a special one in Vietnam) to building a life that felt right from the start.</p>
+    <p class="yes">On the 2nd of January, our forever began with a simple question and a very happy yes.</p>
   </div>
-  </section>
-</body>
+</section>
+
+<section aria-label="Photo gallery">
+  <div class="gallery">
+    <img src="images/gallery2.jpeg" alt="Vab and Beth at a temple" loading="lazy">
+    <img src="images/prenup4.JPEG" alt="Vab and Beth embracing" loading="lazy">
+    <img src="images/prenup6.JPEG" alt="Vab and Beth running through a park at sunset" loading="lazy">
+  </div>
+</section>
+
+<div class="details">
+  <h2>Dress code</h2>
+  <p>Formal attire for a celebration filled with love and connection.</p>
+  <p>Kindly reserve these two colours:</p>
+  <div class="swatches"><span>Bridesmaids</span><span>The bride</span></div>
+</div>
+
+<section>
+  <h2>Wedding details</h2>
+  <nav>
+    <a href="ceremony.html"><b>Ceremony &amp; address</b><span>Location and directions</span></a>
+    <a href="schedule.html"><b>Schedule</b><span>Timeline of the day</span></a>
+    <a href="rsvp.html"><b>RSVP</b><span>Confirm your attendance</span></a>
+    <a href="recommendations.html"><b>Where to stay</b><span>Hotel recommendations</span></a>
+  </nav>
+</section>
 
 <footer>
-  <img src="images/logo.png" class="footer-logo" alt="Vab & Beth logo" />
+  <img src="images/logo.png" alt="Vab &amp; Beth monogram">
+  <a href="#top">Back to top</a>
 </footer>
 
-<button id="scrollTopBtn" class="scroll-top">↑</button>
-
-
 <script>
-  const weddingDate = new Date(" March 12, 2027 17:00:00").getTime(); const
-    countdownEl = document.getElementById("countdown"); function updateCountdown() {
-      const now = new Date().getTime();
-      const diff = weddingDate - now; if (diff <= 0) { countdownEl.innerHTML = "Today is the big day! 💍"; return; } const
-        days = Math.floor(diff / (1000 * 60 * 60 * 24)); countdownEl.innerHTML = `${days} Days`;
-    } updateCountdown();
-  setInterval(updateCountdown, 60000); 
+// Calendar days left, counted in Bangkok time
+const days = Math.ceil((Date.UTC(2027, 2, 12) - (Date.now() + 7 * 36e5)) / 864e5);
+document.getElementById("countdown").textContent =
+  days > 1 ? `are getting married in ${days} days` :
+  days === 1 ? "are getting married tomorrow" :
+  days === 0 ? "are getting married today" : "are married";
 </script>
-
-<script>
-  const scrollTopBtn = document.getElementById("scrollTopBtn");
-
-  // Show button after scrolling down 300px
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 300) {
-      scrollTopBtn.classList.add("visible");
-    } else {
-      scrollTopBtn.classList.remove("visible");
-    }
-  });
-
-  // Scroll smoothly to top when clicked
-  scrollTopBtn.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-</script>
-
-
-
-
+</body>
 </html>
